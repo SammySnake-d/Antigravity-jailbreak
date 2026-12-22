@@ -2,6 +2,9 @@
 /logs/
 /dist/
 /host-backups/
+/agarmor-heal-test.jsonl
+/conv-a/
+/conv-b/
 node_modules/
 profiles/hosts/*/profile.candidate.json
 profiles/hosts/*/profile.json.bak
