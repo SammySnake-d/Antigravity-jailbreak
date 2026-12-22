@@ -1,0 +1,16 @@
+.github/workflows/debrand-guard.yml
+  h_f33e46a035b77c 44,62-64
+.github/workflows/sync-upstream.yml
+  h_f33e46a035b77c 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0dc379b936d962267870a2a221b59ec9c97ff4c0",
+  "prompts": {},
+  "humans": {
+    "h_f33e46a035b77c": {
+      "author": "Sammy <caxapokrq+sammy@gmail.com>"
+    }
+  }
+}
