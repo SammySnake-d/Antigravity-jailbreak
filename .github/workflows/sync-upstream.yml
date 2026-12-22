@@ -51,6 +51,7 @@ jobs:
           # Re-apply deterministic debrand sanitization on top of upstream changes
           node scripts/debrand.mjs --apply
           node scripts/debrand.mjs --check
+          mkdir -p state
           npm test
 
           git add -A
