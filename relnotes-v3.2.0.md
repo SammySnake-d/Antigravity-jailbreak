@@ -1,8 +1,8 @@
-# 无限N代反重力破甲 v3.2.0
+# agarmor v3.2.0
 
 **支持 Antigravity 2.41.1（Windows）** · 上一版装机后角标消失、无画像拒装的两个问题，本版修完。
 
-> 附件显示名 **无限N代 反重力破甲**（GitHub 附件文件名仅支持 ASCII，显示名走 label）
+> 附件显示名 **agarmor 反重力破甲**（GitHub 附件文件名仅支持 ASCII，显示名走 label）
 
 ## 为什么必须发这一版
 

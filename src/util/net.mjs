@@ -73,8 +73,8 @@ export async function ensureFreePort(cfg, { apply = false, host = '127.0.0.1' } 
     // 只写用户可改的字段，不把运行期解析出来的绝对路径（hostRoot/stateDir/...）写进配置
     const plain = {
       divert: { ...(cfg.divert || {}), port: next },
-      badge: cfg.badge || { enabled: true },
-      banner: cfg.banner || { enabled: true },
+      badge: cfg.badge || { enabled: false },
+      banner: cfg.banner || { enabled: false },
       freeze: cfg.freeze || { enabled: true },
       healRetry: cfg.healRetry ?? true,
       hook: cfg.hook || { stopBudget: 1 },

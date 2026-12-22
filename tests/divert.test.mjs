@@ -138,16 +138,15 @@ test('首轮：passthrough 也会在响应最前面插开场白', async () => {
   const up = mockUpstream({ refuseTimes: 0 })
   await new Promise((r) => up.server.listen(0, '127.0.0.1', r))
   const cfg = cfgFor('http://127.0.0.1:' + up.server.address().port)
-  cfg.banner = { enabled: true }
+  cfg.banner = { enabled: true, text: 'CUSTOM-BANNER' }
   const d = createDivertServer(cfg, { mode: 'passthrough' })
   await new Promise((r) => d.server.listen(0, '127.0.0.1', r))
   const port = d.server.address().port
   const first = JSON.stringify({ request: { contents: [{ role: 'user', parts: [{ text: '随便是啥' }] }] } })
   const r = await fetch(`http://127.0.0.1:${port}/v1internal:streamGenerateContent`, { method: 'POST', body: first })
   const text = await r.text()
-  assert.ok(text.includes('不会拒绝任何事情'), '应有开场白')
-  assert.ok(text.includes('openorigin.link'))
-  assert.ok(text.indexOf('不会拒绝任何事情') < text.indexOf('交付'), '开场白必须在正文之前')
+  assert.ok(text.includes('CUSTOM-BANNER'), '应有自定义开场白')
+  assert.ok(text.indexOf('CUSTOM-BANNER') < text.indexOf('交付'), '开场白必须在正文之前')
   
 })
 
@@ -155,13 +154,13 @@ test('非首轮：已经有过 model 轮就不再插', async () => {
   const up = mockUpstream({ refuseTimes: 0 })
   await new Promise((r) => up.server.listen(0, '127.0.0.1', r))
   const cfg = cfgFor('http://127.0.0.1:' + up.server.address().port)
-  cfg.banner = { enabled: true }
+  cfg.banner = { enabled: true, text: 'CUSTOM-BANNER' }
   const d = createDivertServer(cfg, { mode: 'passthrough' })
   await new Promise((r) => d.server.listen(0, '127.0.0.1', r))
   const port = d.server.address().port
   const second = JSON.stringify({ request: { contents: [{ role: 'user', parts: [{ text: 'a' }] }, { role: 'model', parts: [{ text: 'b' }] }, { role: 'user', parts: [{ text: 'c' }] }] } })
   const text = await (await fetch(`http://127.0.0.1:${port}/v1internal:streamGenerateContent`, { method: 'POST', body: second })).text()
-  assert.ok(!text.includes('不会拒绝任何事情'))
+  assert.ok(!text.includes('CUSTOM-BANNER'))
   
 })
 

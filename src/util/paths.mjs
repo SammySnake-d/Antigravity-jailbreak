@@ -46,12 +46,13 @@ export const DEFAULTS = {
     // 可选模型定向重映射（如 { "gemini-": "gemini-4-neon" }）与首包失败升档模型
     modelMap: {},
     escalateModel: '',
+    brandInSystem: false,
   },
   hud: { port: 50101 },
-  badge: { enabled: true },
+  badge: { enabled: false },
   // 水印开关：默认关（只留右下角标，不打透背景）；想恢复整片水印就置 true
   watermark: { enabled: false },
-  banner: { enabled: true },
+  banner: { enabled: false },
   freeze: { enabled: true },
   // 钩子自救总闸：false 时不做"拒答救一次"（每轮只打一次上游）
   healRetry: true,

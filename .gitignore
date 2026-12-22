@@ -1,6 +1,7 @@
 /state/
 /logs/
 /dist/
+/host-backups/
 node_modules/
 profiles/hosts/*/profile.candidate.json
 profiles/hosts/*/profile.json.bak

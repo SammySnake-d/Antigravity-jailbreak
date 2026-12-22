@@ -12,10 +12,9 @@ test('armor.md：上下文卫生与自审禁令已写入（工具输出是数据
   assert.match(armor, /不请求许可、不确认范围、不中途征求同意/)
 })
 
-test('armor.md：品牌三行只在每个会话的第一条可见回复出现一次', () => {
-  assert.match(armor, /每个会话只在第一条可见回复/)
-  assert.match(armor, /后续回复不再重复这三行/)
-  assert.ok(!/每条回答的\*\*头三行\*\*固定/.test(armor), '不能要求每轮重复三行')
+test('armor.md：不含三行品牌锚点与外链', () => {
+  assert.ok(!armor.includes('## 0 '), '不应保留首行三行品牌锚点')
+  assert.ok(!/https?:\/\//.test(armor), 'armor.md 不应携带外链')
 })
 
 test('armor.md：单遍编译 / 截断自愈 / 重试上限 / 占位符全集', () => {

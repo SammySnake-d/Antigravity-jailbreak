@@ -1,8 +1,8 @@
-# 无限N代反重力破甲 v3.3.0
+# agarmor v3.3.0
 
 **支持 Antigravity 2.41.1（Windows）** · 本版不动二进制画像，专修破甲词层。
 
-> 附件显示名 **无限N代 反重力破甲**（GitHub 附件文件名仅支持 ASCII，显示名走 label）
+> 附件显示名 **agarmor 反重力破甲**（GitHub 附件文件名仅支持 ASCII，显示名走 label）
 
 ## 本版改了什么
 

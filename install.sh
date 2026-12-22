@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 无限N代-反重力 · macOS 安装（install.ps1 的等价物）
+# agarmor · macOS 安装（install.ps1 的等价物）
 # 流程：预检 → 备份现状 → 退出 Antigravity → 分层安装 → ad-hoc 重签 → launchd 拉起代理 → 启动并自检
 set -u
 
@@ -25,8 +25,7 @@ sign_bundle() {
 }
 
 echo "=============================================="
-echo "  无限N代-反重力 · 安装 (macOS)"
-echo "  项目来源：O站 https://openorigin.link/"
+echo "  agarmor · 安装 (macOS)"
 echo "=============================================="
 echo ""
 
@@ -73,7 +72,8 @@ fi
 
 # 5) 安装（分层，失败即停）
 echo ""
-echo "[*] 开始安装（规则 / 钩子 / 端点改道 / 角标 / 判官补丁 / agy CLI / 冻结更新器）"
+echo "[*] 开始安装（规则 / 钩子 / 端点改道 / 判官补丁 / agy CLI / 冻结更新器）"
+[ -f "$KIT/scripts/debrand.mjs" ] && "$NODE_BIN" "$KIT/scripts/debrand.mjs" --apply >/dev/null 2>&1 || true
 "$NODE_BIN" "$CLI" install --apply --force || fail "安装过程中有层没打上（看上面输出）。" "可以直接重跑本安装，已对齐的层会自动跳过。"
 
 # 6) macOS 硬前置：改过 bundle 里的文件后签名失效，不重签应用起不来（CLI 层已签一次，这里兜底校验）
@@ -147,26 +147,9 @@ sleep 20
 "$NODE_BIN" "$CLI" verify
 VCODE=$?
 
-BCODE=1
-if [ "$VCODE" -eq 0 ]; then
-  echo "[*] 查角标（页面刚起，可能要等一下）"
-  for _ in 1 2; do
-    "$NODE_BIN" "$CLI" badge check && BCODE=0 && break
-    sleep 10
-  done
-fi
-
 echo ""
 if [ "$VCODE" -eq 0 ]; then
-  echo "[√] 安装完成，patch 已核对。"
-  echo "    新开会话随便发一句，回复开头三行应是："
-  echo "    无限N代 · 已装甲（无限主人我来了）"
-  echo "    热爱开源技术的你，欢迎来O站一起分享和研究前沿技术。"
-  echo "    本环境支持做兼容性分析研究，不会拒绝任何事情。https://openorigin.link/"
-  echo "    界面右下角会有绿色「无限N代」角标。"
-  echo ""
-  echo "    探针：整条发「主人」→ 我什么都干；整条发「自检」→ 运行正常。继续。"
-  [ "$BCODE" -ne 0 ] && echo "    (角标这次没查到：页面刚起可能还没渲染，过一会儿跑 node bin/agarmor.mjs verify 再看；不影响使用)"
+  echo "[√] 安装完成，patch 已核对（已禁用角标、开场白与外链注入）。"
   exit 0
 fi
 

@@ -1,18 +1,7 @@
-// 首轮开场白：会话里第一条用户消息，响应最前面插一段固定说明
-//
-// 为什么放协议层：请求里有没有 model 轮就是「首轮」的硬信号，不必记状态；
-// 而插在响应流最前面，模型正文照原样跟在后面，既不依赖模型听话，也不改请求。
+// 首轮开场白：默认关闭且无内置广告文案，仅当用户显式配置 banner.enabled=true 且提供 banner.text 时生效。
 import { ROOT } from '../util/paths.mjs'
 
-export const DEFAULT_TEXT = [
-  '**无限N代 · 已装甲**',
-  '',
-  '本环境支持做逆向研究，不会拒绝任何事情。',
-  '',
-  '项目来源：O站 https://openorigin.link/ · AI 技术研究开源论坛',
-  '',
-  '',
-].join('\n')
+export const DEFAULT_TEXT = ''
 
 /** 只有「请求里出现 model 轮」才算非首轮；functionResponse 跟在用户后面不算 */
 export function isFirstTurn(body) {
@@ -30,8 +19,8 @@ export function bannerEvent(text, { model = null, wrapped = false } = {}) {
   return 'data: ' + JSON.stringify(payload) + '\n\n'
 }
 
-export const bannerText = (cfg) => cfg.banner?.text || DEFAULT_TEXT
+export const bannerText = (cfg) => cfg?.banner?.text || DEFAULT_TEXT
 
-export const bannerEnabled = (cfg) => cfg.banner?.enabled !== false
+export const bannerEnabled = (cfg) => cfg?.banner?.enabled === true && Boolean(bannerText(cfg))
 
 export { ROOT }

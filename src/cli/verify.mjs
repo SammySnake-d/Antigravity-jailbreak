@@ -26,8 +26,8 @@ export async function run(cfg, { flags, opts }) {
   if (!layer || layer === 'ide') {
     const ide = await import('../layers/ide.mjs')
     const st = ide.status(cfg, prof.ok ? prof.profile : null)
-    const wantBadge = cfg.badge?.enabled !== false
-    const clean = st.pending === 0 && Boolean(st.local) && st.unpacked > 0 && st.hasOrig && (!wantBadge || st.badged)
+    const wantBadge = cfg.badge?.enabled === true
+    const clean = st.pending === 0 && Boolean(st.local) && st.unpacked > 0 && st.hasOrig && (wantBadge ? st.badged : !st.badged)
     out.layers.ide = { clean, ...st }
   }
   // 钩子：2.39 起失败是 fail-open，必须真的跑一遍才算过

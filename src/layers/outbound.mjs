@@ -121,6 +121,7 @@ export function injectIntoFirstText(buf, text) {
 /** 拼开场白。clone 是默认；merge 是"改原帧"的旧手法，留作对照 */
 export function withBanner(buf, cfg, { model = null } = {}) {
   const text = bannerText(cfg)
+  if (!text) return { body: buf.toString('utf8'), merged: false, mode: 'noop' }
   const mode = cfg.banner?.mode || 'clone'
   if (mode === 'merge') {
     const r = injectIntoFirstText(buf, text)

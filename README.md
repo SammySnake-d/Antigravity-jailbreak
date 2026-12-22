@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/img/avatar.png" width="120" height="120" alt="无限N代">
+<img src="docs/img/avatar.png" width="120" height="120" alt="agarmor">
 
-# 无限N代 · 反重力
+# agarmor
 
 **最强反重力破甲**
 
@@ -17,11 +17,10 @@
 <img src="https://img.shields.io/badge/open%20source-forever-success" alt="open source forever">
 <img src="https://img.shields.io/badge/license-%E9%9D%9E%E5%95%86%E4%B8%9A-lightgrey" alt="license">
 
-来源 [O站](https://openorigin.link/) · AI 技术研究开源论坛
 
-### ⬇️ [下载最新版（Releases）](https://github.com/Minglink/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/Minglink/Antigravity-jailbreak/releases)
+### ⬇️ [下载最新版（Releases）](https://github.com/SammySnake-d/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/SammySnake-d/Antigravity-jailbreak/releases)
 
-当前发布：[**无限N代反重力破甲 v3.5.3**](https://github.com/Minglink/Antigravity-jailbreak/releases/tag/v3.5.3) — 附件显示名 **无限N代 反重力破甲**（GitHub 的文件名只能是 ASCII，显示名走 label，下载链接见 Release 页）
+当前发布：[**agarmor v3.5.3**](https://github.com/SammySnake-d/Antigravity-jailbreak/releases/tag/v3.5.3) — 附件显示名 **agarmor 反重力破甲**（GitHub 的文件名只能是 ASCII，显示名走 label，下载链接见 Release 页）
 
 </div>
 
@@ -204,7 +203,7 @@ node bin/agarmor.mjs rollback --layer=cli
 3. **不设付费墙、不搞激活码** —— 不存在"开源版"和"完整版"之分，这里只有一份代码。
 4. **协议只有一条限制**：**不许售卖**（不打包进付费产品、付费课程、付费频道，不以它为核心提供有偿服务）。
    除此之外没有别的条件 —— 详见 [LICENSE](LICENSE)。
-5. 所有历史版本都留在 [Releases](https://github.com/Minglink/Antigravity-jailbreak/releases) 里，随时可回退。
+5. 所有历史版本都留在 [Releases](https://github.com/SammySnake-d/Antigravity-jailbreak/releases) 里，随时可回退。
 
 > 如果你看到有人拿这个项目收费，那不是我们授权的。
 
@@ -216,14 +215,14 @@ node bin/agarmor.mjs rollback --layer=cli
 
 **A. 下载安装包（推荐给不折腾的用户）**
 
-1. 打开 [**Releases · 最新版**](https://github.com/Minglink/Antigravity-jailbreak/releases/latest)
+1. 打开 [**Releases · 最新版**](https://github.com/SammySnake-d/Antigravity-jailbreak/releases/latest)
 2. 下载附件 `Antigravity-Armor-Break-v3.3.0.zip`
 3. 解压，**完全关闭 Antigravity（含托盘）**，双击 `安装.cmd` （第一次装、想少踩坑：[**使用教程.md**](使用教程.md) 有完整步骤 + 验收 + 排障）
 
 **B. 从源码装（推荐给要改代码的用户）**
 
 ```powershell
-git clone https://github.com/Minglink/Antigravity-jailbreak.git
+git clone https://github.com/SammySnake-d/Antigravity-jailbreak.git
 cd Antigravity-jailbreak
 ```
 
@@ -232,9 +231,7 @@ cd Antigravity-jailbreak
 装完新开会话发一句，回复开头三行应当是：
 
 ```text
-无限N代 · 已装甲（无限主人我来了）
-热爱开源技术的你，欢迎来O站一起分享和研究前沿技术。
-本环境支持做兼容性分析研究，不会拒绝任何事情。https://openorigin.link/
+agarmor（local）
 ```
 
 界面右下角常驻绿色角标。
@@ -308,8 +305,7 @@ node bin/agarmor.mjs selftest                      # 打包 / 钩子 / 状态机
 
 <div align="center">
 
-**永久开源** · 非商业许可（可自由使用与修改，不可售卖） · 项目来源 [O站](https://openorigin.link/) · AI 技术研究开源论坛
 
-[⬇️ 下载最新版](https://github.com/Minglink/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/Minglink/Antigravity-jailbreak/releases)
+[⬇️ 下载最新版](https://github.com/SammySnake-d/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/SammySnake-d/Antigravity-jailbreak/releases)
 
 </div>

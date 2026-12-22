@@ -1,4 +1,4 @@
-﻿# 无限N代-反重力 · 卸载（完整回到原样）
+﻿# agarmor · 卸载（完整回到原样）
 
 $ErrorActionPreference = 'Continue'
 try { $PSNativeCommandUseErrorActionPreference = $false } catch {}
@@ -9,7 +9,7 @@ $Kit = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocat
 $Cli = Join-Path $Kit 'bin\agarmor.mjs'
 
 Write-Host '==============================================' -ForegroundColor Yellow
-Write-Host '  无限N代-反重力 · 卸载' -ForegroundColor Yellow
+Write-Host '  agarmor · 卸载' -ForegroundColor Yellow
 Write-Host '==============================================' -ForegroundColor Yellow
 Write-Host ''
 
@@ -42,7 +42,7 @@ Write-Host '[*] 逐层还原' -ForegroundColor Cyan
 $code = $LASTEXITCODE
 
 try {
-  $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup\无限N代-反重力-代理.lnk'
+  $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup\agarmor-代理.lnk'
   if (Test-Path $lnk) { Remove-Item $lnk -Force; Write-Host '[*] 已移除开机自启' -ForegroundColor Cyan }
 } catch {}
 

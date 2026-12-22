@@ -1,0 +1,61 @@
+name: Debrand Guard & Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: debrand-guard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guard-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check debrand invariants
+        id: check
+        continue-on-error: true
+        run: node scripts/debrand.mjs --check
+
+      - name: Auto-debrand and push back to main when upstream sync reintroduces bloat
+        if: steps.check.outcome == 'failure' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          node scripts/debrand.mjs --apply
+          node scripts/debrand.mjs --check
+          npm test
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: auto-debrand after upstream sync"
+            git push origin HEAD:main
+          fi
+
+      - name: Fail PR if debrand check failed
+        if: steps.check.outcome == 'failure' && github.event_name == 'pull_request'
+        run: |
+          echo "Debrand check failed. Run: node scripts/debrand.mjs --apply"
+          exit 1
+
+      - name: Run full test suite
+        if: steps.check.outcome == 'success'
+        run: npm test
