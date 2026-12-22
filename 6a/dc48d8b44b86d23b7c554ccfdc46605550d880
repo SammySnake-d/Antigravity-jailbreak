@@ -1,0 +1,134 @@
+.github/workflows/debrand-guard.yml
+  h_f33e46a035b77c 1-61
+.github/workflows/sync-upstream.yml
+  h_f33e46a035b77c 1-64
+.gitignore
+  h_f33e46a035b77c 4
+LICENSE
+  h_f33e46a035b77c 3
+README.md
+  h_f33e46a035b77c 3,5,21,23,206,218,225,234,309
+agarmor-heal-test.jsonl
+  h_f33e46a035b77c 1
+agarmor.config.json
+  h_f33e46a035b77c 2-43
+assets/armor.md
+  h_f33e46a035b77c 4,54
+assets/frames/home.txt
+  h_f33e46a035b77c 29,33,37,61-63
+assets/hooks/preinvocation-gate.cjs
+  h_f33e46a035b77c 1,3-4
+assets/hooks/sessionstart-lock.cjs
+  h_f33e46a035b77c 1,3-4
+conv-a/.system_generated/logs/transcript.jsonl
+  h_f33e46a035b77c 1-2
+conv-b/.system_generated/logs/transcript.jsonl
+  h_f33e46a035b77c 1-2
+install.ps1
+  h_f33e46a035b77c 1,49,103-105,122,147
+install.sh
+  h_f33e46a035b77c 2,28,75-76,152
+relnotes-v3.2.0.md
+  h_f33e46a035b77c 1,5
+relnotes-v3.3.0.md
+  h_f33e46a035b77c 1,5
+scripts/_battery.mjs
+  h_f33e46a035b77c 68
+scripts/_fix-escalate-tests.mjs
+  h_f33e46a035b77c 3
+scripts/_fix-readme.mjs
+  h_f33e46a035b77c 3,11-12
+scripts/_fix12.mjs
+  h_f33e46a035b77c 3
+scripts/_hard-exit.mjs
+  h_f33e46a035b77c 3
+scripts/_ledger.mjs
+  h_f33e46a035b77c 8
+scripts/_prep-avatar.ps1
+  h_f33e46a035b77c 2
+scripts/_prep-images.ps1
+  h_f33e46a035b77c 2
+scripts/_probe-banner2.mjs
+  h_f33e46a035b77c 8
+scripts/_probe-click.mjs
+  h_f33e46a035b77c 1
+scripts/_strip-notice.mjs
+  h_f33e46a035b77c 4
+scripts/_strip-refs.mjs
+  h_f33e46a035b77c 4
+scripts/_wire-egress.mjs
+  h_f33e46a035b77c 3
+scripts/build-dist.ps1
+  h_f33e46a035b77c 1,25
+scripts/check-badge.mjs
+  h_f33e46a035b77c 12
+scripts/check-head.mjs
+  h_f33e46a035b77c 37-38
+scripts/debrand.mjs
+  h_f33e46a035b77c 1-825
+scripts/diag-badge.mjs
+  h_f33e46a035b77c 12
+scripts/prep-logo.py
+  h_f33e46a035b77c 6
+scripts/rename-anchor.mjs
+  h_f33e46a035b77c 6-8,13
+src/cli/badge.mjs
+  h_f33e46a035b77c 1,4,10,12,27,30,34-35,40-41,46-47,50-52,58-59,61-62,64,66,70
+src/cli/verify.mjs
+  h_f33e46a035b77c 29-30
+src/layers/badge.mjs
+  h_f33e46a035b77c 1,14-15,27-31,33-34,36-39,41,46,49,55-56,58-59,62,65,67,72-73,82-88
+src/layers/banner.mjs
+  h_f33e46a035b77c 1,4,22,24
+src/layers/frames.mjs
+  h_f33e46a035b77c 67
+src/layers/ide.mjs
+  h_f33e46a035b77c 11,58,63,105-107
+src/layers/outbound.mjs
+  h_f33e46a035b77c 124
+src/layers/scrub.mjs
+  h_f33e46a035b77c 139
+src/layers/tame.mjs
+  h_f33e46a035b77c 118
+src/util/net.mjs
+  h_f33e46a035b77c 76-77
+src/util/paths.mjs
+  h_f33e46a035b77c 49,52,55
+start-proxy.ps1
+  h_f33e46a035b77c 1
+start-proxy.sh
+  h_f33e46a035b77c 2
+tests/armor-content.test.mjs
+  h_f33e46a035b77c 15-17
+tests/badge.test.mjs
+  h_f33e46a035b77c 7,17-33,39,46-50
+tests/banner.test.mjs
+  h_f33e46a035b77c 3,6,27-35,47-48,52-53
+tests/debrand.test.mjs
+  h_f33e46a035b77c 1-106
+tests/divert.test.mjs
+  h_f33e46a035b77c 141,148-149,157,163
+tests/frames.test.mjs
+  h_f33e46a035b77c 25,27,29-30
+uninstall.ps1
+  h_f33e46a035b77c 1,12,45
+uninstall.sh
+  h_f33e46a035b77c 2
+verify.ps1
+  h_f33e46a035b77c 1,11
+使用教程.md
+  h_f33e46a035b77c 1,18,43-44,71,80-81,87
+使用说明.txt
+  h_f33e46a035b77c 2,8,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6adc48d8b44b86d23b7c554ccfdc46605550d880",
+  "prompts": {},
+  "humans": {
+    "h_f33e46a035b77c": {
+      "author": "Sammy <caxapokrq+sammy@gmail.com>"
+    }
+  }
+}
