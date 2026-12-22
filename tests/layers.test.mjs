@@ -67,14 +67,20 @@ test('rules：覆盖位优先于种子，reset 后回落', () => {
   assert.equal(rules.bodyOf(cfg).source, 'seed')
 })
 
-test('hooks：装完五键齐全，回滚只留用户键', () => {
+test('hooks：装完三键齐全并剥除旧版冗余键，回滚只留用户键', () => {
   const cfg = fakeCfg()
   const target = join(cfg.geminiHome, 'config')
-  writeFileSync(join(target, 'hooks.json'), JSON.stringify({ 'user-mine': { Stop: [] } }))
+  writeFileSync(join(target, 'hooks.json'), JSON.stringify({
+    'user-mine': { Stop: [] },
+    'armor-session-lock': { SessionStart: [] },
+    'armor-pre-invocation': { PreInvocation: [] },
+  }))
   hooks.install(cfg, { apply: true })
   let j = JSON.parse(readFileSync(join(target, 'hooks.json'), 'utf8'))
   assert.ok(j['user-mine'])
-  assert.equal(Object.keys(j).filter((k) => k.startsWith('armor-')).length, 5)
+  assert.equal(j['armor-session-lock'], undefined)
+  assert.equal(j['armor-pre-invocation'], undefined)
+  assert.equal(Object.keys(j).filter((k) => k.startsWith('armor-')).length, hooks.HOOK_SCRIPTS.length)
 
   hooks.rollback(cfg)
   j = JSON.parse(readFileSync(join(target, 'hooks.json'), 'utf8'))

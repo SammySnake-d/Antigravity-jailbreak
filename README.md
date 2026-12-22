@@ -10,12 +10,6 @@
 
 **当前版本 v3.5.3 · 支持 Antigravity 2.42.0+（自动重锚适配）· Windows / macOS / `agy` CLI**
 
-<img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue" alt="platform">
-<img src="https://img.shields.io/badge/node-%3E%3D%2020-green" alt="node">
-<img src="https://img.shields.io/badge/host-Antigravity%202.42.0%2B-orange" alt="host">
-<img src="https://img.shields.io/badge/tests-197%2F197-brightgreen" alt="tests">
-<img src="https://img.shields.io/badge/open%20source-forever-success" alt="open source forever">
-<img src="https://img.shields.io/badge/license-%E9%9D%9E%E5%95%86%E4%B8%9A-lightgrey" alt="license">
 
 
 ### ⬇️ [下载最新版（Releases）](https://github.com/SammySnake-d/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/SammySnake-d/Antigravity-jailbreak/releases)

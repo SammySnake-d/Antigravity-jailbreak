@@ -6,7 +6,7 @@ import { locateDefaultsModule, constantsOf } from '../host/asar/rewrite.mjs'
 import { readEntry } from '../host/asar/read.mjs'
 import { readStamp } from '../state/stamp.mjs'
 import { remainingMs } from '../state/settle.mjs'
-import { scriptDrift, hasBom, hookLiveness } from '../layers/hooks.mjs'
+import { scriptDrift, hasBom, hookLiveness, HOOK_SCRIPTS } from '../layers/hooks.mjs'
 import * as baseline from '../layers/baseline.mjs'
 import * as rules from '../layers/rules.mjs'
 import * as cli from '../layers/cli.mjs'
@@ -155,7 +155,7 @@ export function statusLines(s) {
   const i = s.layers.ide
   L.push(`ide(asar) ${i ? `${i.local ? 'PATCHED -> 127.0.0.1' : 'original'}  角标=${i.badged ? '有' : '无'}  unpacked=${i.unpacked}  原件=${i.origBackup ? '有' : '无'}` : '(未检查)'}`)
   const h = s.layers.hooks
-  L.push(`hooks     ${h.exists ? 'present' : 'missing'}${h.bom ? ' WITH BOM (broken!)' : ''}  我方键=${h.ours}/5  脚本漂移=${h.drift}`)
+  L.push(`hooks     ${h.exists ? 'present' : 'missing'}${h.bom ? ' WITH BOM (broken!)' : ''}  我方键=${h.ours}/${HOOK_SCRIPTS.length}  脚本漂移=${h.drift}`)
   L.push(`更新器    ${s.layers.update?.frozen ? '已冻结' : '未冻结'}${s.layers.update?.hasPristine ? '（有出厂快照）' : ''}`)
   L.push(`戳        ${s.layers.stamp ? s.layers.stamp.at : 'never applied'}`)
   L.push(`baseline  ${s.layers.baseline?.pending ? 'pending ' + s.layers.baseline.notes.join(',') : 'aligned'}`)

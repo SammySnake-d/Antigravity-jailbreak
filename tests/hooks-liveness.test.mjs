@@ -12,7 +12,7 @@ const mkCfg = () => {
   return { root, stateDir, assetsDir: join(process.cwd(), 'assets') }
 }
 
-test('hookLiveness：五个脚本都能干跑通过并吐合法 JSON', () => {
+test('hookLiveness：所有在用钩子脚本都能干跑通过并吐合法 JSON', () => {
   const cfg = mkCfg()
   for (const f of HOOK_SCRIPTS) cpSync(join(cfg.assetsDir, 'hooks', f), join(cfg.stateDir, 'hooks', f))
   const r = hookLiveness(cfg)

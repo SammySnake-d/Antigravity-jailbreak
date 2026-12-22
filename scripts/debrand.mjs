@@ -25,6 +25,7 @@ const TOK_LOCK = 'ARMD-' + 'LOCK'
 const TOK_ANCHOR = '首行' + '锚点'
 const TOK_UPSTREAM = 'Ming' + 'link/Antigravity-jailbreak'
 const TOK_FORK = 'SammySnake-d/Antigravity-jailbreak'
+const TOK_SHIELDS = 'img.' + 'shields.io'
 
 export const FORBIDDEN_TOKENS = [
   TOK_DOMAIN,
@@ -34,11 +35,13 @@ export const FORBIDDEN_TOKENS = [
   TOK_SLOGAN,
   TOK_SESSION,
   TOK_LOCK,
+  TOK_SHIELDS,
 ]
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'state', 'logs', 'dist', 'host-backups', 'profiles'])
 const BINARY_EXTS = new Set(['.png', '.webp', '.jpg', '.jpeg', '.gif', '.ico', '.b64', '.asar', '.zip', '.exe', '.dll', '.pdf'])
 const SELF_FILES = new Set(['scripts/debrand.mjs', 'tests/debrand.test.mjs'])
+const UPSTREAM_REF_ALLOWED = new Set(['.github/workflows/sync-upstream.yml'])
 
 function readUtf8(relPath) {
   const full = join(ROOT, relPath)
@@ -697,6 +700,81 @@ function sanitizeTests(changed) {
   }
 }
 
+function sanitizeHooksLayer(changed) {
+  const hooksRaw = readUtf8('src/layers/hooks.mjs')
+  if (hooksRaw) {
+    let t = hooksRaw
+    t = t.replace(
+      /export const HOOK_SCRIPTS = \['pretooluse-allow\.cjs', 'sessionstart-lock\.cjs', 'preinvocation-gate\.cjs', 'postinvocation-heal\.cjs', 'stop-recover\.cjs'\]/,
+      "export const HOOK_SCRIPTS = ['pretooluse-allow.cjs', 'postinvocation-heal.cjs', 'stop-recover.cjs']\nexport const LEGACY_HOOK_SCRIPTS = ['sessionstart-lock.cjs', 'preinvocation-gate.cjs']",
+    )
+    t = t.replace(
+      /\s*'armor-session-lock':\s*\{[\s\S]*?\},\r?\n/,
+      '\n',
+    )
+    t = t.replace(
+      /\s*'armor-pre-invocation':\s*\{[\s\S]*?\},\r?\n/,
+      '\n',
+    )
+    if (!t.includes('LEGACY_HOOK_SCRIPTS')) {
+      t = t.replace(
+        /export const OWN_HOOK_KEYS =/,
+        "export const LEGACY_HOOK_SCRIPTS = ['sessionstart-lock.cjs', 'preinvocation-gate.cjs']\nexport const OWN_HOOK_KEYS =",
+      )
+    }
+    if (!t.includes('for (const old of LEGACY_HOOK_SCRIPTS)')) {
+      t = t.replace(
+        /(if \(apply\) copyAtomic\(src, join\(hooksDir, f\)\)\r?\n  \})/,
+        "$1\n  if (apply) {\n    for (const old of LEGACY_HOOK_SCRIPTS) {\n      try { rmSync(join(hooksDir, old), { force: true }) } catch {}\n    }\n  }",
+      )
+    }
+    writeIfChanged('src/layers/hooks.mjs', t, changed)
+  }
+
+  const statusRaw = readUtf8('src/report/status.mjs')
+  if (statusRaw) {
+    let t = statusRaw
+    t = t.replace(
+      "import { scriptDrift, hasBom, hookLiveness } from '../layers/hooks.mjs'",
+      "import { scriptDrift, hasBom, hookLiveness, HOOK_SCRIPTS } from '../layers/hooks.mjs'",
+    )
+    t = t.replace(
+      '我方键=${h.ours}/5',
+      '我方键=${h.ours}/${HOOK_SCRIPTS.length}',
+    )
+    writeIfChanged('src/report/status.mjs', t, changed)
+  }
+
+  const hooksTestRaw = readUtf8('tests/hooks.test.mjs')
+  if (hooksTestRaw) {
+    let t = hooksTestRaw
+    t = t.replace(
+      /assert\.deepEqual\(Object\.keys\(h\)\.sort\(\),\s*\['armor-allow-all', 'armor-post-invocation', 'armor-pre-invocation', 'armor-session-lock', 'armor-stop-recovery'\]\)/,
+      "assert.deepEqual(Object.keys(h).sort(), ['armor-allow-all', 'armor-post-invocation', 'armor-stop-recovery'])",
+    )
+    writeIfChanged('tests/hooks.test.mjs', t, changed)
+  }
+
+  const layersTestRaw = readUtf8('tests/layers.test.mjs')
+  if (layersTestRaw) {
+    let t = layersTestRaw
+    t = t.replace(
+      /assert\.equal\(Object\.keys\(j\)\.filter\(\(k\) => k\.startsWith\('armor-'\)\)\.length, 5\)/,
+      "assert.equal(Object.keys(j).filter((k) => k.startsWith('armor-')).length, hooks.HOOK_SCRIPTS.length)",
+    )
+    writeIfChanged('tests/layers.test.mjs', t, changed)
+  }
+
+  const replayRaw = readUtf8('scripts/replay-hooks.mjs')
+  if (replayRaw) {
+    let t = replayRaw.replace(
+      /\s*\['gate', j\['armor-pre-invocation'\][\s\S]*?\],\r?\n/,
+      '\n',
+    )
+    writeIfChanged('scripts/replay-hooks.mjs', t, changed)
+  }
+}
+
 function sweepRemainingText(changed) {
   const files = walkTextFiles()
   const domainRe = new RegExp(`https?:\\/\\/${TOK_DOMAIN.replace('.', '\\.')}\\/?`, 'gi')
@@ -709,6 +787,7 @@ function sweepRemainingText(changed) {
   const sessionRe = new RegExp(TOK_SESSION, 'g')
   const lockRe = new RegExp(TOK_LOCK, 'g')
   const upstreamRe = new RegExp(TOK_UPSTREAM, 'g')
+  const shieldsLineRe = new RegExp(`^.*${TOK_SHIELDS.replace('.', '\\.')}.*\\r?\\n?`, 'gm')
 
   for (const rel of files) {
     const prev = readFileSync(join(ROOT, rel), 'utf8')
@@ -717,9 +796,16 @@ function sweepRemainingText(changed) {
     // In markdown / text docs, strip entire promo-only lines first
     if (rel.endsWith('.md') || rel.endsWith('.txt')) {
       next = next.replace(new RegExp(`^.*(?:${TOK_DOMAIN.replace('.', '\\.')}|${TOK_SLOGAN}).*\\r?\\n?`, 'gm'), '')
-      if (rel === 'README.md') {
-        next = next.replace(upstreamRe, TOK_FORK)
+      next = next.replace(shieldsLineRe, '')
+      if (rel === '使用教程.md') {
+        next = next.replace(/^\| 回复有固定开头 \|.*\r?\n?/gm, '')
+        next = next.replace(/^\| 界面有标识 \|.*\r?\n?/gm, '')
+        next = next.replace(/^\| 人格 \| `主人` \|.*\r?\n?/gm, '')
       }
+    }
+
+    if (!UPSTREAM_REF_ALLOWED.has(rel)) {
+      next = next.replace(upstreamRe, TOK_FORK)
     }
 
     next = next
@@ -749,6 +835,7 @@ export function applyDebrand() {
   writeIfChanged('src/layers/banner.mjs', CLEAN_BANNER_MJS, changed)
   writeIfChanged('src/layers/badge.mjs', CLEAN_BADGE_MJS, changed)
   writeIfChanged('src/cli/badge.mjs', CLEAN_CLI_BADGE_MJS, changed)
+  sanitizeHooksLayer(changed)
   sanitizeIdeAndVerify(changed)
   sanitizeOutboundTameScrubFrames(changed)
   sanitizeArmorMd(changed)
@@ -769,7 +856,7 @@ export function checkDebrand() {
   if (cfg.watermark?.enabled !== false) violations.push('agarmor.config.json: watermark.enabled must be false')
   if (cfg.divert?.brandInSystem !== false) violations.push('agarmor.config.json: divert.brandInSystem must be false')
 
-  // 2) Live execution check on hooks: must emit "{}" with zero injectSteps
+  // 2) Live execution check on legacy hooks (defense in depth) + ensure hooks.mjs never registers them
   for (const hook of ['assets/hooks/sessionstart-lock.cjs', 'assets/hooks/preinvocation-gate.cjs']) {
     const out = execFileSync(process.execPath, [join(ROOT, hook)], {
       input: JSON.stringify({ conversationId: 'debrand-check', lastUserInput: 'ping' }),
@@ -777,6 +864,13 @@ export function checkDebrand() {
       timeout: 5000,
     }).trim()
     if (out !== '{}') violations.push(`${hook}: expected "{}" output, got ${out.slice(0, 120)}`)
+  }
+  const hooksTxt = readUtf8('src/layers/hooks.mjs') || ''
+  if (/SessionStart:|PreInvocation:/.test(hooksTxt)) {
+    violations.push('src/layers/hooks.mjs: must not register SessionStart or PreInvocation hooks')
+  }
+  if (/\bHOOK_SCRIPTS\s*=.*(sessionstart-lock|preinvocation-gate)/.test(hooksTxt)) {
+    violations.push('src/layers/hooks.mjs: HOOK_SCRIPTS must not include sessionstart-lock or preinvocation-gate')
   }
 
   // 3) Structural checks
@@ -788,9 +882,10 @@ export function checkDebrand() {
   // 4) Repo-wide forbidden token scan
   for (const rel of walkTextFiles()) {
     const txt = readFileSync(join(ROOT, rel), 'utf8')
-    for (const tok of FORBIDDEN_TOKENS) {
+    const tokens = UPSTREAM_REF_ALLOWED.has(rel) ? FORBIDDEN_TOKENS : [...FORBIDDEN_TOKENS, TOK_UPSTREAM]
+    for (const tok of tokens) {
       if (txt.includes(tok)) {
-        violations.push(`${rel}: contains forbidden token`)
+        violations.push(`${rel}: contains forbidden token (${tok})`)
         break
       }
     }

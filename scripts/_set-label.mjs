@@ -6,7 +6,7 @@ const id = process.argv[2]
 const label = process.argv[3]
 if (!id || !label) { console.error('用法: node scripts/_set-label.mjs <assetId> "<label>"'); process.exit(2) }
 const token = process.env.GITHUB_TOKEN || execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim()
-const r = await fetch(`https://api.github.com/repos/Minglink/Antigravity-jailbreak/releases/assets/${id}`, {
+const r = await fetch(`https://api.github.com/repos/SammySnake-d/Antigravity-jailbreak/releases/assets/${id}`, {
   method: 'PATCH',
   headers: {
     Authorization: `Bearer ${token}`,

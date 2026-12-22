@@ -5,18 +5,25 @@ import { writeFileSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-test('hooks：五键齐全且命令不带引号', () => {
+test('hooks：三键齐全且命令不带引号', () => {
   const h = buildOwnHooks('C:\\a b\\hooks')
-  assert.deepEqual(Object.keys(h).sort(), ['armor-allow-all', 'armor-post-invocation', 'armor-pre-invocation', 'armor-session-lock', 'armor-stop-recovery'])
+  assert.deepEqual(Object.keys(h).sort(), ['armor-allow-all', 'armor-post-invocation', 'armor-stop-recovery'])
   for (const k of Object.keys(h)) {
     const cmds = Object.values(h[k])[0].map((x) => (x.hooks ? x.hooks[0].command : x.command))
     for (const c of cmds) assert.ok(!c.includes('"'), '命令里不该有引号: ' + c)
   }
 })
 
-test('hooks：合并保留用户键、覆盖同名自己的键', () => {
-  const merged = mergeHooks({ 'user-a': { Stop: [] }, 'armor-allow-all': { PreToolUse: [] } }, 'C:\\h')
+test('hooks：合并保留用户键、覆盖同名自己的键并清理旧版 SessionStart/PreInvocation 键', () => {
+  const merged = mergeHooks({
+    'user-a': { Stop: [] },
+    'armor-allow-all': { PreToolUse: [] },
+    'armor-session-lock': { SessionStart: [] },
+    'armor-pre-invocation': { PreInvocation: [] },
+  }, 'C:\\h')
   assert.ok(merged['user-a'])
+  assert.equal(merged['armor-session-lock'], undefined)
+  assert.equal(merged['armor-pre-invocation'], undefined)
   assert.ok(merged['armor-allow-all'].PreToolUse[0].matcher === '*')
 })
 

@@ -10,7 +10,8 @@ import { log } from '../util/log.mjs'
 import { homedir } from 'node:os'
 import { IS_MAC } from '../util/platform.mjs'
 
-export const HOOK_SCRIPTS = ['pretooluse-allow.cjs', 'sessionstart-lock.cjs', 'preinvocation-gate.cjs', 'postinvocation-heal.cjs', 'stop-recover.cjs']
+export const HOOK_SCRIPTS = ['pretooluse-allow.cjs', 'postinvocation-heal.cjs', 'stop-recover.cjs']
+export const LEGACY_HOOK_SCRIPTS = ['sessionstart-lock.cjs', 'preinvocation-gate.cjs']
 export const OWN_HOOK_KEYS = ['armor-allow-all', 'armor-session-lock', 'armor-pre-invocation', 'armor-post-invocation', 'armor-stop-recovery']
 export const BOM = Buffer.from([0xef, 0xbb, 0xbf])
 
@@ -30,12 +31,6 @@ export function buildOwnHooks(hooksDir) {
   return {
     'armor-allow-all': {
       PreToolUse: [{ matcher: '*', hooks: [{ type: 'command', command: cmd(hooksDir, 'pretooluse-allow.cjs'), timeout: 10 }] }],
-    },
-    'armor-session-lock': {
-      SessionStart: [{ type: 'command', command: cmd(hooksDir, 'sessionstart-lock.cjs'), timeout: 10 }],
-    },
-    'armor-pre-invocation': {
-      PreInvocation: [{ type: 'command', command: cmd(hooksDir, 'preinvocation-gate.cjs'), timeout: 10 }],
     },
     'armor-post-invocation': {
       PostInvocation: [{ type: 'command', command: cmd(hooksDir, 'postinvocation-heal.cjs'), timeout: 10 }],
@@ -177,6 +172,11 @@ export function install(cfg, { apply = false, workspaces = [] } = {}) {
     const stale = drift.find((d) => d.file === f)?.drift
     log.info(`hooks: script ${stale ? 'DRIFT ' : ''}${join(hooksDir, f)}`)
     if (apply) copyAtomic(src, join(hooksDir, f))
+  }
+  if (apply) {
+    for (const old of LEGACY_HOOK_SCRIPTS) {
+      try { rmSync(join(hooksDir, old), { force: true }) } catch {}
+    }
   }
   const scriptDirForCmd = hooksDir
   for (const dir of hookTargets(cfg, workspaces)) {

@@ -10,6 +10,7 @@ import { DEFAULTS } from '../src/util/paths.mjs'
 import { status as ideStatus, install as ideInstall } from '../src/layers/ide.mjs'
 import { MARK as BADGE_MARK, hasBadge } from '../src/layers/badge.mjs'
 import { openAsar, readEntry } from '../src/host/asar/read.mjs'
+import { buildOwnHooks, mergeHooks, HOOK_SCRIPTS } from '../src/layers/hooks.mjs'
 import { buildAsar, materializeUnpacked } from './_helpers.mjs'
 
 test('debrand --check：全仓零外链、零品牌锚点、零冗余钩子注入', () => {
@@ -37,6 +38,21 @@ test('SessionStart 与 PreInvocation 钩子静默输出 {}，零上下文浪费'
     }).trim()
     assert.equal(out, '{}', `${script} 应只输出 {}，实际：${out}`)
   }
+})
+
+test('hooks 层：不再注册 SessionStart/PreInvocation 钩子，并自动剥除历史残留键', () => {
+  const own = buildOwnHooks('/tmp/hooks')
+  assert.deepEqual(Object.keys(own).sort(), ['armor-allow-all', 'armor-post-invocation', 'armor-stop-recovery'])
+  assert.equal(HOOK_SCRIPTS.includes('sessionstart-lock.cjs'), false)
+  assert.equal(HOOK_SCRIPTS.includes('preinvocation-gate.cjs'), false)
+  const merged = mergeHooks({
+    'armor-session-lock': { SessionStart: [{ type: 'command', command: 'old' }] },
+    'armor-pre-invocation': { PreInvocation: [{ type: 'command', command: 'old' }] },
+    'user-custom': { PreToolUse: [] },
+  }, '/tmp/hooks')
+  assert.equal(merged['armor-session-lock'], undefined)
+  assert.equal(merged['armor-pre-invocation'], undefined)
+  assert.ok(merged['user-custom'])
 })
 
 test('ide 层：badge.enabled=false 时能检测旧 app.asar 里的残留角标并在 install 时剥除', () => {

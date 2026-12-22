@@ -8,7 +8,7 @@ import { basename } from 'node:path'
 const [tag, file, nameArg] = process.argv.slice(2)
 if (!tag || !file) { console.error('用法: node scripts/upload-asset.mjs <tag> <file> [assetName]'); process.exit(2) }
 
-const repo = process.env.GH_REPO || 'Minglink/Antigravity-jailbreak'
+const repo = process.env.GH_REPO || 'SammySnake-d/Antigravity-jailbreak'
 const token = process.env.GITHUB_TOKEN || execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim()
 const name = nameArg || basename(file)
 const api = (p) => `https://api.github.com/repos/${repo}${p}`
